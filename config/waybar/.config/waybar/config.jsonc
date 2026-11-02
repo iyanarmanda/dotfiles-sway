@@ -10,12 +10,9 @@
         "custom/autolock",
         "mpd"
     ],
-//    "modules-center": [
-//        "mpd"
-//    ],
     "modules-right": [
         "custom/uptime",
-        "custom/updates",
+        // "custom/updates",
         "pulseaudio",
         "backlight",
         "network",
@@ -24,7 +21,7 @@
         "tray"
     ],
     "sway/workspaces": {
-        "disable-scroll": true,
+        "disable-scroll": true
     },
     "sway/mode": {
         "format": "<span style=\"italic\">{}</span>"
@@ -77,11 +74,11 @@
             "headset": "󰋎",
             "default": ["", "", ""]
         },
-        "tooltip": false,
+        "tooltip": false
     },
     "mpd": {
         "format": "{stateIcon} [{singleIcon}{repeatIcon}{randomIcon}{consumeIcon}] {artist} - {title}",
-        "max-length": 40,
+        "max-length": 50,
         "min-length": 10,
         "format-disconnected": "󰝛 Disconnected",
         "format-stopped": "",
@@ -104,14 +101,14 @@
             "paused": "󰏤",
             "playing": "󰐊"
         },
-        "tooltip": false,
+        "tooltip": false
     },
     "tray": {
         "icon-size": 15,
         "spacing": 5,
         "orders": {
             "nm-applet": 99
-        },
+        }
     },
     "custom/updates": {
         "format": "{}",
@@ -124,7 +121,7 @@
         "format": "󰔛 {}",
         "exec": "uptime -p | sed -e 's/up //' -e 's/ hours\\?/h/' -e 's/ minutes\\?/m/' -e 's/ days\\?/d/'",
         "interval": 300,
-        "tooltip": false,
+        "tooltip": false
     },
     "custom/dnd": {
         "exec": "~/.config/sway/scripts/toggle-notification.sh status",
@@ -139,5 +136,5 @@
         "signal": 9,
         "format": "{}",
         "tooltip": false
-},
+  }
 }
