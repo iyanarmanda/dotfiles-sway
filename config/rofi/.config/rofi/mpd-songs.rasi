@@ -18,8 +18,8 @@ configuration {
 window {
     location:         south east;
     anchor:           south east;
-    x-offset:         -10px;
-    y-offset:         -10px;
+    x-offset:         10px;
+    y-offset:         10px;
     width:            32%;
     border:           2px;
     border-color:     @accent;
