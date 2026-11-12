@@ -27,7 +27,12 @@ rofi_cmd() {
     rofi -dmenu \
         -p "Later ${USER}" \
         -mesg "Uptime: $uptime" \
-        -theme "$theme"
+        -theme "$theme" \
+        -kb-custom-1 "1" \
+        -kb-custom-2 "2" \
+        -kb-custom-3 "3" \
+        -kb-custom-4 "4" \
+        -kb-custom-5 "5"
 }
 
 # Confirmation CMD
@@ -67,22 +72,35 @@ run_cmd() {
     fi
 }
 
-# Actions
 chosen="$(run_rofi)"
-case ${chosen} in
-    $shutdown)
-        run_cmd --shutdown
-        ;;
-    $reboot)
-        run_cmd --reboot
-        ;;
-    $lock)
-        "$HOME/.config/sway/scripts/lock-blur.sh"
-        ;;
-    $suspend)
-        run_cmd --suspend
-        ;;
-    $logout)
-        run_cmd --logout
-        ;;
-esac
+exit_code=$?
+
+if [[ $exit_code -eq 10 ]]; then
+    run_cmd --shutdown
+elif [[ $exit_code -eq 11 ]]; then
+    run_cmd --reboot
+elif [[ $exit_code -eq 12 ]]; then
+    run_cmd --logout
+elif [[ $exit_code -eq 13 ]]; then
+    run_cmd --suspend
+elif [[ $exit_code -eq 14 ]]; then
+    "$HOME/.config/sway/scripts/lock-blur.sh"
+elif [[ $exit_code -eq 0 ]]; then
+    case ${chosen} in
+        $shutdown)
+            run_cmd --shutdown
+            ;;
+        $reboot)
+            run_cmd --reboot
+            ;;
+        $lock)
+            "$HOME/.config/sway/scripts/lock-blur.sh"
+            ;;
+        $suspend)
+            run_cmd --suspend
+            ;;
+        $logout)
+            run_cmd --logout
+            ;;
+    esac
+fi
