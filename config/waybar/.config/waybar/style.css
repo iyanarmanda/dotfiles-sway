@@ -121,11 +121,11 @@ button {
 }
 
 #mpd.paused {
-    color: @subtext0;
+    color: @subtext1;
 }
 
 #mpd.disconnected {
-    color: @red;
+    color: @subtext0;
 }
 
 #tray {

@@ -78,10 +78,10 @@
     },
     "mpd": {
         "format": "{stateIcon} [{singleIcon}{repeatIcon}{randomIcon}{consumeIcon}] {artist} - {title}",
-        "max-length": 50,
+        "max-length": 60,
         "min-length": 10,
-        "format-disconnected": "󰝛 Disconnected",
-        "format-stopped": "",
+        "format-disconnected": "󰝛 MPD OFF",
+        "format-stopped": "󰓛 [{singleIcon}{repeatIcon}{randomIcon}{consumeIcon}] {artist} - {title}",
         "unknown-tag": "N/A",
         "interval": 5,
         "signal": 10,
